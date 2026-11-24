@@ -337,3 +337,18 @@ input[type="range"]::-webkit-slider-thumb {
     margin: 3mm;
   }
 }
+
+@media screen {
+  .lostcall-header { gap: .75rem; flex-wrap: wrap; }
+  .lostcall-header h1 { font-size: clamp(1rem, 4vw, 1.35rem); }
+  .format-btn, .tuto-tab-btn { min-height: 42px; }
+  .no-print :where(button, input, select, textarea, a):focus-visible {
+    outline: 2px solid #86e5c1;
+    outline-offset: 3px;
+  }
+  @media (max-width: 767px) {
+    .lostcall-layout { flex-direction: column; overflow: auto; }
+    .lostcall-layout > aside { width: 100%; border-right: 0; border-bottom: 1px solid #27394a; }
+    .lostcall-layout > section { flex: none; min-width: 0; overflow: auto; }
+  }
+}
