@@ -116,7 +116,10 @@
               <div class="text-slate-400 py-0.5 px-1">Envoyer un message</div>
               <div class="text-slate-400 py-0.5 px-1">Envoyer un e-mail</div>
               <div class="bg-blue-600 text-white font-bold py-1 px-1.5 rounded flex items-center justify-between">
-                <span>➔ Exporter...</span>
+                <span class="inline-flex items-center gap-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  Exporter...
+                </span>
                 <span class="text-[8px] bg-blue-800 px-1 rounded">vCard</span>
               </div>
             </div>
@@ -126,7 +129,10 @@
             <p>1. Touchez <strong class="text-blue-400">&lt; Listes</strong> en haut à gauche.</p>
             <p>2. Faites un <strong>appui long</strong> avec le doigt sur <strong>"Tous les contacts"</strong>.</p>
             <p>3. Touchez <strong>"Exporter"</strong> dans le menu contextuel noir.</p>
-            <p class="text-[11px] text-emerald-400">✓ Vous obtenez un fichier <code>.vcf</code> prêt à être glissé dans LostCall.</p>
+            <p class="text-[11px] text-emerald-400 flex items-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Vous obtenez un fichier <code>.vcf</code> prêt à être glissé dans LostCall.</span>
+            </p>
           </div>
         </div>
       `,
@@ -172,21 +178,29 @@
             <!-- Menu items -->
             <div class="space-y-1.5 py-1">
               <div class="bg-slate-800/60 p-2 rounded text-slate-400 flex items-center gap-1.5">
-                <span>⚙</span> <span>Paramètres</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>Paramètres</span>
               </div>
               <div class="bg-emerald-600/20 border-2 border-emerald-500 p-2 rounded flex items-center justify-between text-emerald-300 font-bold animate-pulse">
-                <span class="flex items-center gap-1.5"><span>💾</span> Exporter</span>
+                <span class="flex items-center gap-1.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Exporter
+                </span>
                 <span class="text-[8px] bg-emerald-950 text-emerald-400 px-1 rounded">.VCF</span>
               </div>
               <div class="bg-slate-800/60 p-2 rounded text-slate-400 flex items-center gap-1.5">
-                <span>🔄</span> <span>Importer</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>Importer</span>
               </div>
             </div>
             <!-- Bottom Navigation Bar -->
             <div class="mt-4 pt-1.5 border-t border-slate-800 flex justify-around text-[8px] text-slate-400">
               <span>Contacts</span>
               <span>Favoris</span>
-              <span class="text-emerald-400 font-bold">Organiser ★</span>
+              <span class="text-emerald-400 font-bold inline-flex items-center gap-0.5">
+                Organiser
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
             </div>
           </div>
           <div class="text-xs text-slate-300 space-y-2 max-w-sm">
@@ -194,7 +208,10 @@
             <p>1. Ouvrez l'application <strong>Contacts</strong>.</p>
             <p>2. Touchez l'onglet <strong class="text-emerald-400">'Organiser'</strong> (ou 'Réparer et gérer' en bas à droite).</p>
             <p>3. Appuyez sur <strong>'Exporter vers un fichier'</strong>.</p>
-            <p class="text-[11px] text-emerald-400">✓ Enregistrez le fichier <code>contacts.vcf</code> dans vos Téléchargements.</p>
+            <p class="text-[11px] text-emerald-400 flex items-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Enregistrez le fichier <code>contacts.vcf</code> dans vos Téléchargements.</span>
+            </p>
           </div>
         </div>
       `,
@@ -242,16 +259,23 @@
               <div class="w-20 border-r border-slate-800 pr-1 space-y-1 text-slate-400 text-[9px]">
                 <div class="text-white font-medium">Contacts</div>
                 <div>Fréquents</div>
-                <div class="bg-amber-600/20 text-amber-300 font-bold p-1 rounded border border-amber-500 animate-pulse">➔ Exporter</div>
+                <div class="bg-amber-600/20 text-amber-300 font-bold p-1 rounded border border-amber-500 animate-pulse flex items-center gap-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <span>Exporter</span>
+                </div>
                 <div>Imprimer</div>
               </div>
               <div class="flex-1 bg-slate-950/80 p-2 rounded border border-slate-800 text-[8px] space-y-1">
                 <div class="font-bold text-white text-[9px]">Exporter les contacts</div>
                 <div class="text-slate-400">Exporter sous :</div>
-                <div class="bg-amber-500/20 border border-amber-500 text-amber-300 p-1 rounded font-bold">
-                  ◉ vCard (pour iOS et autres)
+                <div class="bg-amber-500/20 border border-amber-500 text-amber-300 p-1 rounded font-bold flex items-center gap-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
+                  <span>vCard (pour iOS et autres)</span>
                 </div>
-                <div class="text-slate-500">○ CSV Google</div>
+                <div class="text-slate-400 flex items-center gap-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>
+                  <span>CSV Google</span>
+                </div>
                 <div class="text-right pt-1">
                   <span class="bg-amber-500 text-slate-950 px-2 py-0.5 rounded font-bold">Exporter</span>
                 </div>
@@ -316,7 +340,10 @@
                 <span class="font-mono text-slate-500">⌘A</span>
               </div>
               <div class="bg-emerald-600 text-white font-bold px-2 py-1.5 rounded flex justify-between items-center shadow animate-pulse">
-                <span>➔ Exporter la vCard...</span>
+                <span class="inline-flex items-center gap-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <span>Exporter la vCard...</span>
+                </span>
                 <span class="text-[8px] bg-emerald-800 px-1 rounded">.vcf</span>
               </div>
             </div>
@@ -368,10 +395,13 @@
             <div class="space-y-1.5">
               <div class="flex justify-between items-center bg-slate-800 p-1.5 rounded text-[9px]">
                 <span>Gérer les contacts</span>
-                <span class="text-sky-400">▼</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               </div>
               <div class="bg-sky-600/20 border-2 border-sky-500 text-sky-200 font-bold p-1.5 rounded text-[9px] flex justify-between items-center animate-pulse">
-                <span>➔ Exporter les contacts</span>
+                <span class="inline-flex items-center gap-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <span>Exporter les contacts</span>
+                </span>
                 <span class="text-[8px] bg-sky-950 text-sky-400 px-1 rounded">CSV</span>
               </div>
             </div>
@@ -381,7 +411,10 @@
             <p>1. Connectez-vous sur <strong>outlook.live.com</strong> ou <strong>office.com</strong>.</p>
             <p>2. Cliquez sur l'onglet Contacts &gt; <strong>'Gérer les contacts'</strong>.</p>
             <p>3. Cliquez sur <strong class="text-sky-400">'Exporter les contacts'</strong>.</p>
-            <p class="text-[11px] text-sky-400">✓ Le fichier CSV généré est 100% compatible avec LostCall.</p>
+            <p class="text-[11px] text-sky-400 flex items-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Le fichier CSV généré est 100% compatible avec LostCall.</span>
+            </p>
           </div>
         </div>
       `,
@@ -440,6 +473,12 @@
     const fileInput = document.getElementById('file-input');
 
     dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
     dropZone.addEventListener('dragover', (e) => {
       e.preventDefault();
       dropZone.classList.add('border-emerald-400', 'bg-emerald-950/20');
@@ -461,16 +500,26 @@
     });
 
     document.getElementById('clear-file-btn').addEventListener('click', () => {
+      hideFileError();
       loadContactsArray([], '');
       document.getElementById('file-status').classList.add('hidden');
       document.getElementById('drop-zone').classList.remove('hidden');
     });
 
+    const dismissErrBtn = document.getElementById('dismiss-file-error-btn');
+    if (dismissErrBtn) {
+      dismissErrBtn.addEventListener('click', hideFileError);
+    }
+
     // Layout Formats (A4, 1/2, 1/4, PocketMod)
     document.querySelectorAll('.format-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.format-btn').forEach(b => b.classList.remove('active', 'border-emerald-500/50', 'bg-emerald-500/10'));
+        document.querySelectorAll('.format-btn').forEach(b => {
+          b.classList.remove('active', 'border-emerald-500/50', 'bg-emerald-500/10');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('active', 'border-emerald-500/50', 'bg-emerald-500/10');
+        btn.setAttribute('aria-pressed', 'true');
         state.settings.format = btn.dataset.format;
         updateLayoutBadge();
         renderSheets();
@@ -504,10 +553,12 @@
       btn.addEventListener('click', () => {
         document.querySelectorAll('.col-btn').forEach(b => {
           b.classList.remove('active', 'bg-cyan-600', 'text-white', 'font-bold');
-          b.classList.add('bg-slate-800', 'text-slate-300');
+          b.classList.add('bg-slate-800', 'text-slate-200');
+          b.setAttribute('aria-pressed', 'false');
         });
         btn.classList.add('active', 'bg-cyan-600', 'text-white', 'font-bold');
-        btn.classList.remove('bg-slate-800', 'text-slate-300');
+        btn.classList.remove('bg-slate-800', 'text-slate-200');
+        btn.setAttribute('aria-pressed', 'true');
         state.settings.cols = btn.dataset.cols === 'auto' ? 'auto' : parseInt(btn.dataset.cols, 10);
         document.getElementById('cols-val').textContent = btn.dataset.cols === 'auto' ? 'Automatique' : btn.dataset.cols + ' colonnes';
         renderSheets();
@@ -519,10 +570,12 @@
       btn.addEventListener('click', () => {
         document.querySelectorAll('.font-btn').forEach(b => {
           b.classList.remove('active', 'bg-slate-800', 'border-emerald-500', 'text-emerald-300');
-          b.classList.add('bg-slate-900', 'border-slate-800', 'text-slate-400');
+          b.classList.add('bg-[#0b101b]', 'border-slate-800', 'text-slate-300');
+          b.setAttribute('aria-pressed', 'false');
         });
         btn.classList.add('active', 'bg-slate-800', 'border-emerald-500', 'text-emerald-300');
-        btn.classList.remove('bg-slate-900', 'border-slate-800', 'text-slate-400');
+        btn.classList.remove('bg-[#0b101b]', 'border-slate-800', 'text-slate-300');
+        btn.setAttribute('aria-pressed', 'true');
         state.settings.fontFamily = btn.dataset.font;
         renderSheets();
       });
@@ -532,11 +585,13 @@
     document.querySelectorAll('.density-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.density-btn').forEach(b => {
-          b.classList.remove('active', 'text-emerald-300', 'bg-slate-800', 'border-emerald-500/50');
-          b.classList.add('text-slate-400', 'bg-slate-900', 'border-slate-800');
+          b.classList.remove('active', 'text-emerald-300', 'bg-slate-800', 'border-emerald-500/40');
+          b.classList.add('text-slate-300', 'bg-[#0b101b]');
+          b.setAttribute('aria-pressed', 'false');
         });
-        btn.classList.add('active', 'text-emerald-300', 'bg-slate-800', 'border-emerald-500/50');
-        btn.classList.remove('text-slate-400', 'bg-slate-900', 'border-slate-800');
+        btn.classList.add('active', 'text-emerald-300', 'bg-slate-800', 'border-emerald-500/40');
+        btn.classList.remove('text-slate-300', 'bg-[#0b101b]');
+        btn.setAttribute('aria-pressed', 'true');
         state.settings.density = btn.dataset.density;
         renderSheets();
       });
@@ -599,11 +654,26 @@
     });
 
     // Search query
-    document.getElementById('search-contact-input').addEventListener('input', (e) => {
+    const searchInput = document.getElementById('search-contact-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    searchInput.addEventListener('input', (e) => {
       state.settings.searchQuery = e.target.value.toLowerCase().trim();
+      if (clearSearchBtn) {
+        clearSearchBtn.classList.toggle('hidden', e.target.value.length === 0);
+      }
       applyFilter();
       renderSheets();
     });
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.settings.searchQuery = '';
+        clearSearchBtn.classList.add('hidden');
+        applyFilter();
+        renderSheets();
+        searchInput.focus();
+      });
+    }
 
     // Zoom controls
     document.getElementById('zoom-in-btn').addEventListener('click', () => adjustZoom(5));
@@ -614,11 +684,13 @@
     document.querySelectorAll('.tuto-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tuto-tab-btn').forEach(b => {
-          b.classList.remove('active', 'border-blue-500', 'bg-blue-500/10', 'text-white');
-          b.classList.add('border-slate-800', 'bg-slate-900/60', 'text-slate-300');
+          b.classList.remove('active', 'border-sky-400', 'bg-sky-500/10', 'text-white');
+          b.classList.add('border-slate-800', 'bg-[#151e30]/70', 'text-slate-300');
+          b.setAttribute('aria-selected', 'false');
         });
-        btn.classList.add('active', 'border-blue-500', 'bg-blue-500/10', 'text-white');
-        btn.classList.remove('border-slate-800', 'bg-slate-900/60', 'text-slate-300');
+        btn.classList.add('active', 'border-sky-400', 'bg-sky-500/10', 'text-white');
+        btn.classList.remove('border-slate-800', 'bg-[#151e30]/70', 'text-slate-300');
+        btn.setAttribute('aria-selected', 'true');
         renderTutorial(btn.dataset.os);
       });
     });
@@ -640,13 +712,17 @@
     if (tab === 'generator') {
       viewGen.classList.remove('hidden');
       viewTuto.classList.add('hidden');
-      tabGen.className = "px-3.5 py-1.5 rounded-lg font-medium transition-all text-white bg-slate-800 shadow-sm flex items-center gap-2";
-      tabTuto.className = "px-3.5 py-1.5 rounded-lg font-medium transition-all text-slate-400 hover:text-slate-200 flex items-center gap-2";
+      tabGen.className = "cursor-pointer px-3.5 py-1.5 min-h-[36px] rounded-lg font-medium transition-all text-white bg-slate-800 shadow-sm border border-slate-700/80 flex items-center gap-2";
+      tabTuto.className = "cursor-pointer px-3.5 py-1.5 min-h-[36px] rounded-lg font-medium transition-all text-slate-300 hover:text-white flex items-center gap-2";
+      tabGen.setAttribute('aria-selected', 'true');
+      tabTuto.setAttribute('aria-selected', 'false');
     } else {
       viewGen.classList.add('hidden');
       viewTuto.classList.remove('hidden');
-      tabTuto.className = "px-3.5 py-1.5 rounded-lg font-medium transition-all text-white bg-slate-800 shadow-sm flex items-center gap-2";
-      tabGen.className = "px-3.5 py-1.5 rounded-lg font-medium transition-all text-slate-400 hover:text-slate-200 flex items-center gap-2";
+      tabTuto.className = "cursor-pointer px-3.5 py-1.5 min-h-[36px] rounded-lg font-medium transition-all text-white bg-slate-800 shadow-sm border border-slate-700/80 flex items-center gap-2";
+      tabGen.className = "cursor-pointer px-3.5 py-1.5 min-h-[36px] rounded-lg font-medium transition-all text-slate-300 hover:text-white flex items-center gap-2";
+      tabTuto.setAttribute('aria-selected', 'true');
+      tabGen.setAttribute('aria-selected', 'false');
     }
   }
 
@@ -663,7 +739,26 @@
   }
 
   // --- FILE PROCESSING ---
+  function showFileError(message) {
+    const errBox = document.getElementById('file-error');
+    const errMsg = document.getElementById('file-error-msg');
+    if (errBox && errMsg) {
+      errMsg.textContent = message;
+      errBox.classList.remove('hidden');
+    } else {
+      alert(message);
+    }
+  }
+
+  function hideFileError() {
+    const errBox = document.getElementById('file-error');
+    if (errBox) {
+      errBox.classList.add('hidden');
+    }
+  }
+
   function processUploadedFile(file) {
+    hideFileError();
     const reader = new FileReader();
     const fileName = file.name;
     const ext = fileName.split('.').pop().toLowerCase();
@@ -676,12 +771,12 @@
       } else if (ext === 'csv' || text.includes(',') || text.includes(';')) {
         parsed = parseCSV(text);
       } else {
-        alert("Format non reconnu. Veuillez déposer un fichier .vcf (vCard) ou .csv.");
+        showFileError("Format non reconnu. Veuillez déposer un fichier .vcf (vCard) ou .csv.");
         return;
       }
 
       if (parsed.length === 0) {
-        alert("Aucun contact trouvé dans le fichier. Vérifiez le format d'exportation.");
+        showFileError("Aucun contact trouvé dans le fichier. Vérifiez le format d'exportation.");
         return;
       }
 
@@ -692,6 +787,7 @@
   }
 
   function loadContactsArray(arr, filename) {
+    hideFileError();
     state.contacts = arr;
     applyFilter();
 
@@ -1254,7 +1350,7 @@
     hdr.className = 'panel-header';
     hdr.innerHTML = `
       <div class="flex items-center gap-1.5">
-        <span class="panel-title">${state.settings.headerTitle}</span>
+        <span class="panel-title">${escapeHtml(state.settings.headerTitle)}</span>
       </div>
       <div class="font-mono text-[0.7em] text-slate-500">
         Volet ${panelNum}/${totalPanels}
@@ -1404,12 +1500,12 @@
 
     const content = document.getElementById('tutorial-content');
     let html = `
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
         <div>
           <span class="text-xs font-mono text-emerald-400 font-semibold uppercase tracking-wider">Export officiel</span>
           <h3 class="text-xl font-bold text-white mt-0.5">${data.title}</h3>
         </div>
-        <span class="text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300 font-mono">${data.badge}</span>
+        <span class="text-xs px-3 py-1 rounded-full bg-[#151e30] border border-slate-700/80 text-slate-200 font-mono">${data.badge}</span>
       </div>
 
       <p class="text-slate-300 text-sm leading-relaxed">${data.summary}</p>
@@ -1421,13 +1517,13 @@
 
     data.steps.forEach(step => {
       html += `
-        <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 flex gap-3">
-          <div class="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center shrink-0">
+        <div class="bg-[#0b101b]/90 border border-slate-800/90 rounded-xl p-4 flex gap-3 hover:border-slate-700 transition">
+          <div class="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-mono font-bold text-sm flex items-center justify-center shrink-0">
             ${step.num}
           </div>
           <div>
             <h4 class="font-semibold text-slate-100 text-xs">${step.title}</h4>
-            <p class="text-xs text-slate-400 mt-1 leading-normal">${step.desc}</p>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">${step.desc}</p>
           </div>
         </div>
       `;
@@ -1436,8 +1532,8 @@
     html += `
       </div>
 
-      <div class="mt-4 p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 flex items-start gap-2.5">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="M2 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="M12 18v4"/><path d="m19.07 19.07-2.83-2.83"/><path d="M20 12h4"/><path d="m19.07 4.93-2.83 2.83"/></svg>
+      <div class="mt-4 p-3.5 rounded-xl bg-[#0b101b]/80 border border-slate-800 text-xs text-slate-300 flex items-start gap-2.5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="M2 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="M12 18v4"/><path d="m19.07 19.07-2.83-2.83"/><path d="M20 12h4"/><path d="m19.07 4.93-2.83 2.83"/></svg>
         <div>${data.altMethod}</div>
       </div>
     `;
