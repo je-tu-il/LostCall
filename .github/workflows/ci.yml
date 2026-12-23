@@ -24,6 +24,7 @@ jobs:
           test -f index.html || exit 1
           test -f app.js || exit 1
           test -f style.css || exit 1
+          node --test tests/*.test.js
           echo "LostCall static web app files verified."
 
   build:
