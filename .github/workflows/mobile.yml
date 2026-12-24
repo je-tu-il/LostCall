@@ -64,7 +64,8 @@ jobs:
           cp -r $GITHUB_WORKSPACE/www $GITHUB_WORKSPACE/capacitor.config.json .
           npx cap add ios
           cp $GITHUB_WORKSPACE/app-icon.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
-          /usr/libexec/PlistBuddy -c "Add :NSContactsUsageDescription string LostCall lit tes contacts pour les imprimer. Rien n'est envoyé." ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSContactsUsageDescription string LostCall lit tes contacts pour les imprimer. Rien n’est envoyé." ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :NSContactsUsageDescription" ios/App/App/Info.plist
           npx cap sync ios
           cd ios/App
           xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos -derivedDataPath build MARKETING_VERSION=1.1.0 CURRENT_PROJECT_VERSION=2 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
