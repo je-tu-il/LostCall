@@ -4,3 +4,6 @@
 
 
 [FAIT 2026-12-23] Accès direct au répertoire du téléphone, interface refaite en deux écrans, PDF dans la feuille de partage, ordre de pliage du livret corrigé.
+
+
+[FAIT 2026-12-27] Choix des infos sur la feuille (nom complet, initiale + nom, nom seul, anniversaire, entreprise) et alerte quand deux personnes ont le même nom (1.2.0).

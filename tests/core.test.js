@@ -29,3 +29,25 @@ test('PDF valide', () => {
   assert.equal(+p.match(/startxref\n(\d+)/)[1], p.indexOf('xref\n0'));
   assert.ok([...p].every(c => c.charCodeAt(0) < 128));
 });
+
+test('nom affiché, anniversaire et homonymes', () => {
+  const c = L.parseFile(['Martin;Léa', 'Martin;Paul', 'Dupont;Rémi'].map(([...n], i) => `BEGIN:VCARD\nN:${n.join('')};;;\nFN:${n.join('').split(';').reverse().join(' ')}\nBDAY:${['1990-03-14', '--0702', ''][i]}\nTEL:061122334${i}\n${i ? '' : 'TEL:0144556677\n'}END:VCARD`).join('\n'));
+  const names = o => L.present(c, o).list.map(x => x.name);
+  assert.deepEqual(names({ style: 'full' }), ['Léa Martin', 'Léa Martin', 'Paul Martin', 'Rémi Dupont']);
+  assert.deepEqual(names({ style: 'initial' }), ['R. Dupont', 'L. Martin', 'L. Martin', 'P. Martin']);
+  assert.deepEqual(names({ style: 'last' }), ['Dupont', 'Martin', 'Martin', 'Martin']);
+  // Léa a deux numéros : ce n'est pas un homonyme d'elle-même
+  assert.deepEqual(L.present(c, { style: 'full' }).clash, []);
+  assert.deepEqual(L.present(c, { style: 'initial' }).clash, []);
+  assert.deepEqual(L.present(c, { style: 'last' }).clash, [{ label: 'Martin', people: ['Léa Martin', 'Paul Martin'] }]);
+  assert.deepEqual(names({ style: 'last', fix: true }), ['Dupont', 'Martin Léa', 'Martin Léa', 'Martin Paul']);
+  assert.deepEqual(L.present(c, { birthday: true }).list.map(x => x.extra), ['14/03', '14/03', '02/07', '']);
+  const ops = L.layout(L.present(c, { style: 'initial', birthday: true }).list, 'poche').sheets[0].ops.map(o => o.t);
+  assert.ok(ops.includes('14/03') && ops.includes('D') && ops.includes('M') && !ops.includes('L'));
+});
+test('répertoire du téléphone : anniversaire et nom non séparé', () => {
+  const c = L.fromNative([{ name: { given: 'Ana', family: 'Roy' }, birthday: { day: 5, month: 11, year: 1999 }, phones: [{ number: '112' }] },
+    { name: { display: 'Jean de La Tour' }, phones: [{ number: '113' }] }, { name: { display: 'Maman' }, phones: [{ number: '114' }] }]);
+  assert.deepEqual(L.present(c, { style: 'last', birthday: true }).list.map(x => [x.name, x.extra]), [['de La Tour', ''], ['Maman', ''], ['Roy', '05/11']]);
+  assert.equal(L.parseFile('Name,Birthday,Organization 1 - Name,Phone 1 - Value\nLéa Roy,1990-12-25,Acme,0611223344')[0].birthday, '25/12');
+});
