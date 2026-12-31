@@ -4,49 +4,112 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffd400">
-  <meta name="description" content="Tes numéros sur une feuille de papier, pour le jour où le téléphone est perdu ou vide.">
+  <meta name="description" content="Tes numéros essentiels et ta carte d'urgence ICE sur une feuille pliée dans ton portefeuille.">
   <title>LostCall</title>
   <link rel="icon" href="app-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="topbar">
+    <span class="brand">LostCall</span>
+    <div class="topbar-actions">
+      <button id="btn-fold-top" class="pill">📐 Pliage</button>
+      <button id="btn-pro" class="pill pill-pro">Pro</button>
+      <button id="btn-lang" class="pill" aria-label="Switch to English">🇬🇧 EN</button>
+    </div>
+  </header>
+
   <main id="start">
     <svg class="book" viewBox="0 0 200 170" aria-hidden="true">
       <path d="M14 30 100 44v116L14 142z" fill="#fff"/><path d="m186 30-86 14v116l86-18z" fill="#fff"/>
       <path d="M14 30 100 44l86-14M100 44v116M14 30v112l86 18 86-18V30" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
       <g stroke="#111" stroke-width="3" stroke-linecap="round"><path d="m28 56 34 6M28 74l26 4M28 92l38 6M28 110l22 4"/><path d="m76 64 10 2M76 82l10 2M76 100l10 2M76 118l10 2M172 56l-34 6M172 74l-26 4M172 92l-38 6M172 110l-22 4" opacity=".9"/></g>
     </svg>
-    <h1>Tes numéros,<br>même sans téléphone.</h1>
-    <p>LostCall les met sur une feuille à plier dans ton portefeuille.</p>
+    <h1 id="hero-title">Tes numéros,<br>même sans téléphone.</h1>
+    <p id="hero-sub">LostCall les met avec ta carte d'urgence ICE sur une feuille A4 à plier dans ton portefeuille.</p>
     <button id="contacts" class="main">Choisir mes contacts</button>
-    <button id="file" class="link">J'ai un fichier de contacts</button>
+    <button id="sample" class="secondary">⚡ Essayer avec une liste exemple</button>
+    <button id="file" class="link">J'ai un fichier de contacts (.vcf / .csv)</button>
     <input id="file-input" type="file" accept=".vcf,.vcard,.csv,text/vcard,text/csv" hidden>
     <p id="error" role="alert" hidden></p>
-    <small>Rien ne quitte ton téléphone.</small>
+    <div id="saved-start" class="saved-strip" hidden></div>
+    <footer class="start-footer">
+      <small id="privacy-small">100 % sur ton téléphone · Zéro envoi réseau</small>
+      <button id="btn-privacy" class="legal-link">Confidentialité & Conditions</button>
+    </footer>
   </main>
 
   <main id="result" hidden>
     <div id="sheet" role="img" aria-label="Aperçu de la feuille"></div>
-    <p id="fit"></p>
-    <div class="tabs" role="radiogroup" aria-label="Format">
-      <label><input type="radio" name="format" value="livret" checked><span>Livret</span></label>
-      <label><input type="radio" name="format" value="poche"><span>Poche</span></label>
-      <label><input type="radio" name="format" value="page"><span>Page A4</span></label>
+    <div class="fit-row">
+      <p id="fit"></p>
+      <button id="btn-fold" class="pill">📐 Guide de pliage</button>
     </div>
+    <div id="pro-limit-banner" class="limit-banner" hidden>
+      <span id="pro-limit-text"></span>
+      <button id="btn-unlock-inline" class="pill pill-pro">Débloquer Pro</button>
+    </div>
+
+    <div class="tabs" role="radiogroup" aria-label="Format">
+      <label><input type="radio" name="format" value="livret" checked><span id="fmt-livret">Livret 8p</span></label>
+      <label><input type="radio" name="format" value="poche"><span id="fmt-poche">Poche</span></label>
+      <label><input type="radio" name="format" value="page"><span id="fmt-page">Page A4</span></label>
+    </div>
+
+    <details class="card-section" id="profiles-box">
+      <summary id="profiles-summary">🗂️ Profils enregistrés (Famille, Voyage, Pro)</summary>
+      <div class="profiles-grid" id="profiles-list"></div>
+      <p class="hint" id="profiles-hint">Sauvegardé uniquement sur ton téléphone.</p>
+    </details>
+
+    <details class="card-section" id="ice-box">
+      <summary id="ice-summary">🆘 Carte d'urgence ICE (sur la couverture)</summary>
+      <div class="ice-form">
+        <label class="check"><input type="checkbox" id="ice-enabled"> <span id="ice-enable-label">Imprimer la carte ICE sur le livret</span></label>
+        <label class="field"><span id="ice-country-label">Numéros d'urgence</span>
+          <select id="ice-country">
+            <option value="FR">FR / EU — 112 (SAMU 15 · Police 17 · Pompiers 18)</option>
+            <option value="US">US / CA — 911</option>
+            <option value="UK">UK — 999 / 111</option>
+            <option value="CH">CH — 144 (Police 117 · Feu 118)</option>
+          </select>
+        </label>
+        <div class="ice-two">
+          <label class="field"><span id="ice-blood-label">Groupe sanguin</span>
+            <select id="ice-blood">
+              <option value="">—</option>
+              <option>O+</option><option>O-</option><option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </label>
+          <label class="field"><span id="ice-allergies-label">Allergies</span>
+            <input id="ice-allergies" type="text" maxlength="60" placeholder="ex: Pénicilline, arachides">
+          </label>
+        </div>
+        <label class="field"><span id="ice-meds-label">Traitements / Médicaments</span>
+          <input id="ice-meds" type="text" maxlength="70" placeholder="ex: Ventoline, Insuline">
+        </label>
+        <label class="field"><span id="ice-note-label">Note d'urgence</span>
+          <input id="ice-note" type="text" maxlength="80" placeholder="ex: Porteur de lentilles / Asthme">
+        </label>
+      </div>
+    </details>
+
     <fieldset id="infos">
-      <legend>Sur la feuille</legend>
+      <legend id="infos-legend">Sur la feuille</legend>
       <div class="tabs" role="radiogroup" aria-label="Nom affiché">
         <label><input type="radio" name="style" value="full" checked><span>Léa Martin</span></label>
         <label><input type="radio" name="style" value="initial"><span>L. Martin</span></label>
         <label><input type="radio" name="style" value="last"><span>Martin</span></label>
       </div>
-      <label class="check"><input type="checkbox" id="birthday"><span>Anniversaire</span><em id="birthday-count"></em></label>
-      <label class="check"><input type="checkbox" id="org"><span>Entreprise</span><em id="org-count"></em></label>
+      <label class="check"><input type="checkbox" id="birthday"><span id="lbl-birthday">Anniversaire</span><em id="birthday-count"></em></label>
+      <label class="check"><input type="checkbox" id="org"><span id="lbl-org">Entreprise</span><em id="org-count"></em></label>
     </fieldset>
-    <div id="clash" role="status" hidden><p id="clash-text"></p><label class="check"><input type="checkbox" id="fix"><span>Ajouter leur prénom</span></label></div>
-    <button id="who" class="row"><span id="count"></span><b>Modifier</b></button>
-    <label class="row" id="owner-row"><span>À appeler si perdu</span><input id="owner" type="tel" placeholder="Facultatif" autocomplete="off"></label>
-    <div class="bar"><button id="back" aria-label="Recommencer">←</button><button id="print" class="main">Imprimer</button></div>
+    <div id="clash" role="status" hidden><p id="clash-text"></p><label class="check"><input type="checkbox" id="fix"><span id="lbl-fix">Ajouter leur prénom</span></label></div>
+    <button id="who" class="row"><span id="count"></span><b id="btn-edit">Modifier</b></button>
+    <label class="row" id="owner-row"><span id="lbl-owner">À appeler si perdu</span><input id="owner" type="tel" placeholder="Facultatif" autocomplete="off"></label>
+    <div class="bar"><button id="back" aria-label="Recommencer">←</button><button id="print" class="main">Imprimer / PDF</button></div>
+    <button id="btn-privacy-res" class="legal-link">Confidentialité & Conditions</button>
   </main>
 
   <dialog id="picker" aria-label="Contacts à imprimer">
@@ -54,7 +117,13 @@
     <ul id="list"></ul>
     <button id="done" class="main">Terminé</button>
   </dialog>
+
+  <dialog id="fold-dialog" class="modal" aria-label="Guide de pliage 8 pages"></dialog>
+  <dialog id="privacy-dialog" class="modal" aria-label="Confidentialité et Conditions"></dialog>
+  <dialog id="paywall-dialog" class="modal" aria-label="LostCall Pro"></dialog>
+
   <script src="core.js"></script>
+  <script src="monetization.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -51,3 +51,56 @@ test('répertoire du téléphone : anniversaire et nom non séparé', () => {
   assert.deepEqual(L.present(c, { style: 'last', birthday: true }).list.map(x => [x.name, x.extra]), [['de La Tour', ''], ['Maman', ''], ['Roy', '05/11']]);
   assert.equal(L.parseFile('Name,Birthday,Organization 1 - Name,Phone 1 - Value\nLéa Roy,1990-12-25,Acme,0611223344')[0].birthday, '25/12');
 });
+
+const M = require('../monetization.js');
+
+test('carte ICE urgence sur couverture (FR & EN) et PDF valide', () => {
+  for (const [country, expectNum] of [['FR', '112'], ['US', '911'], ['UK', '999'], ['CH', '144']]) {
+    const { sheets } = L.layout(many(25), 'livret', {
+      owner: '06 12 34 56 78',
+      lang: country === 'FR' || country === 'CH' ? 'fr' : 'en',
+      ice: { enabled: true, country, blood: 'O+', allergies: 'Pénicilline', meds: 'Ventoline', note: 'Asthme léger' }
+    });
+    assert.equal(sheets.length, 1);
+    const texts = sheets[0].ops.filter(o => o.t).map(o => o.t);
+    assert.ok(texts.some(t => t.includes(expectNum)), `${country} should print ${expectNum}`);
+    assert.ok(texts.some(t => t.includes('O+')), `${country} should print blood type`);
+    assert.ok(texts.some(t => t.includes('Pénicilline')), `${country} should print allergies`);
+    for (const o of sheets[0].ops) if (o.t) assert.ok(o.x >= 0 && o.x <= sheets[0].w && o.y >= 0 && o.y <= sheets[0].h);
+    const pdfStr = L.pdf(sheets);
+    assert.match(pdfStr, /^%PDF-1\.4/);
+    assert.ok([...pdfStr].every(ch => ch.charCodeAt(0) < 128));
+  }
+});
+
+test('monétisation : modes Paid (€2.99) et Freemium Pro Lifetime + Restore Purchases', async () => {
+  // Paid App mode unlocks everything immediately
+  const paid = M.createMonetization({ mode: 'paid', plugins: null });
+  assert.equal(paid.isPro(), true);
+  assert.equal(paid.canUseFormat('livret'), true);
+  assert.equal(paid.canUseIceCard(), true);
+  assert.equal(paid.canUseProfiles(), true);
+  assert.equal(paid.enforceLimits(many(100), 'livret', true).requiresPro, false);
+
+  // Freemium mode: 15 contacts & Page A4 free, livret/ICE/profiles gated
+  const free = M.createMonetization({ mode: 'freemium', plugins: null });
+  assert.equal(free.isPro(), false);
+  assert.equal(free.maxContacts(), 15);
+  assert.equal(free.canUseFormat('page'), true);
+  assert.equal(free.canUseFormat('livret'), false);
+  assert.equal(free.enforceLimits(many(10), 'page', false).requiresPro, false);
+  const gated = free.enforceLimits(many(20), 'livret', true);
+  assert.equal(gated.requiresPro, true);
+  assert.equal(gated.truncated, 5);
+  assert.equal(gated.formatAllowed, false);
+  assert.equal(gated.iceAllowed, false);
+
+  // Lifetime Pro IAP & Restore Purchases
+  const buy = await free.purchasePro();
+  assert.equal(buy.ok, true);
+  assert.equal(free.isPro(), true);
+  assert.equal(free.enforceLimits(many(100), 'livret', true).requiresPro, false);
+  const rest = await free.restorePurchases();
+  assert.equal(rest.ok, true);
+  assert.equal(rest.restored, true);
+});

@@ -143,8 +143,23 @@
     return { pad, pw, ph, cols, line, rows, perPanel: cols * rows, size };
   }
 
+  const EMERGENCY_NUMBERS = {
+    FR: { label: 'FR / EU', line: 'FR/EU 112 · SAMU 15 · Police 17 · Pomp 18', short: '112 / 15 / 17 / 18' },
+    US: { label: 'US / CA', line: 'US/CA Emergency 911 · Poison 800-222-1222', short: '911' },
+    UK: { label: 'UK', line: 'UK Emergency 999 · Non-urgent NHS 111', short: '999 / 111' },
+    CH: { label: 'CH', line: 'CH Amb 144 · Police 117 · Feu 118 · EU 112', short: '144 / 117 / 118' }
+  };
+
+  function fitLine(text, maxW, size, bold) {
+    let t = clean(text);
+    if (!t || width(t, size, bold) <= maxW) return t;
+    while (t && width(t + '…', size, bold) > maxW) t = t.slice(0, -1);
+    return t.trimEnd() + '…';
+  }
+
   function layout(contacts, format, opts = {}) {
     const f = FORMATS[format], panels = f.order.length, firstContent = f.cover ? 1 : 0;
+    const isEn = opts.lang === 'en';
     // Une lettre d'index occupe une ligne
     const lines = [];
     let letter = '';
@@ -176,11 +191,31 @@
           x: flip ? panel.x + pw - x : panel.x + x, y: flip ? panel.y + ph - y : panel.y + y });
         const rule = (x1, y1, x2, y2, w) => { const m = (x, y) => flip ? [panel.x + pw - x, panel.y + ph - y] : [panel.x + x, panel.y + y]; ops.push({ line: [...m(x1, y1), ...m(x2, y2)], w }); };
         if (f.cover && num === 1) {
-          put(p.pad, 62, 'Répertoire', 24, true);
-          put(p.pad, 80, `${contacts.length} numéros`, 9);
+          const ice = opts.ice && opts.ice.enabled ? opts.ice : null;
+          const maxW = pw - p.pad * 2;
+          put(p.pad, ice ? 44 : 62, isEn ? 'Directory' : 'Répertoire', ice ? 21 : 24, true);
+          put(p.pad, ice ? 60 : 80, isEn ? `${contacts.length} numbers` : `${contacts.length} numéros`, 9);
+          if (ice) {
+            const ctry = EMERGENCY_NUMBERS[ice.country] || EMERGENCY_NUMBERS.FR;
+            rule(p.pad, 70, pw - p.pad, 70, 1.1);
+            put(p.pad, 84, isEn ? 'ICE / EMERGENCY CARD' : 'ICE / CARTE URGENCE', 8.5, true);
+            put(p.pad, 98, fitLine(ctry.line, maxW, 7.5, true), 7.5, true);
+            let iy = 114;
+            const rows = [
+              ice.blood ? `${isEn ? 'Blood' : 'Groupe'}: ${ice.blood}` : '',
+              ice.allergies ? `${isEn ? 'Allergies' : 'Allergies'}: ${ice.allergies}` : '',
+              ice.meds ? `${isEn ? 'Meds' : 'Traitement'}: ${ice.meds}` : '',
+              ice.note ? `${isEn ? 'Note' : 'Note'}: ${ice.note}` : ''
+            ].filter(Boolean);
+            for (const rowText of rows) {
+              if (iy > ph - 74) break;
+              put(p.pad, iy, fitLine(rowText, maxW, 7.5, false), 7.5);
+              iy += 14;
+            }
+          }
           rule(p.pad, ph - 62, pw - p.pad, ph - 62, .6);
-          put(p.pad, ph - 48, 'En cas de perte, appeler', 7);
-          put(p.pad, ph - 30, clean(opts.owner) || '', 12, true);
+          put(p.pad, ph - 48, isEn ? 'If found, please call' : 'En cas de perte, appeler', 7);
+          put(p.pad, ph - 30, fitLine(opts.owner || '', maxW, 12, true), 12, true);
           return;
         }
         const cols = contentPanels[s * perSheet + num - 1 - firstContent] || [], gap = 8, cw = (p.pw - gap * (p.cols - 1)) / p.cols;
@@ -229,6 +264,6 @@
     return out + `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${at.map(a => String(a).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
   }
 
-  const api = { fromNative, parseFile, present, layout, pdf, phone, clean, width, FORMATS };
+  const api = { fromNative, parseFile, present, layout, pdf, phone, clean, width, FORMATS, EMERGENCY_NUMBERS };
   if (typeof module !== 'undefined') module.exports = api; else root.LostCall = api;
 })(this);

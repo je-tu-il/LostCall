@@ -16,9 +16,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Prepare web bundle (www)
+      - name: Run tests & prepare web bundle (www)
         run: |
-          mkdir www && cp index.html core.js app.js style.css app-icon.png www/
+          node --test tests/*.test.js
+          mkdir www && cp index.html core.js monetization.js app.js style.css app-icon.png www/
       - uses: actions/upload-artifact@v4
         with:
           name: www
@@ -64,12 +65,15 @@ jobs:
           cp -r $GITHUB_WORKSPACE/www $GITHUB_WORKSPACE/capacitor.config.json .
           npx cap add ios
           cp $GITHUB_WORKSPACE/app-icon.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
-          /usr/libexec/PlistBuddy -c "Add :NSContactsUsageDescription string LostCall lit tes contacts pour les imprimer. Rien n’est envoyé." ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSContactsUsageDescription string LostCall lit tes contacts uniquement pour les imprimer hors-ligne. Rien n'est envoyé. / LostCall reads your contacts strictly on-device to generate your printable PDF. Nothing is ever uploaded." ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" ios/App/App/Info.plist
           /usr/libexec/PlistBuddy -c "Print :NSContactsUsageDescription" ios/App/App/Info.plist
+          cp $GITHUB_WORKSPACE/PrivacyInfo.xcprivacy ios/App/App/PrivacyInfo.xcprivacy
           npx cap sync ios
           cd ios/App
-          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos -derivedDataPath build MARKETING_VERSION=1.2.0 CURRENT_PROJECT_VERSION=3 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos -derivedDataPath build MARKETING_VERSION=1.3.0 CURRENT_PROJECT_VERSION=4 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
           mkdir -p Payload && cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          cp $GITHUB_WORKSPACE/PrivacyInfo.xcprivacy Payload/App.app/PrivacyInfo.xcprivacy
           zip -qr $GITHUB_WORKSPACE/LostCall.ipa Payload
       - uses: actions/upload-artifact@v4
         with: { name: ios-ipa, path: LostCall.ipa }
