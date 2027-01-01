@@ -65,8 +65,8 @@ jobs:
           cp -r $GITHUB_WORKSPACE/www $GITHUB_WORKSPACE/capacitor.config.json .
           npx cap add ios
           cp $GITHUB_WORKSPACE/app-icon.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
-          /usr/libexec/PlistBuddy -c "Add :NSContactsUsageDescription string LostCall lit tes contacts uniquement pour les imprimer hors-ligne. Rien n'est envoyé. / LostCall reads your contacts strictly on-device to generate your printable PDF. Nothing is ever uploaded." ios/App/App/Info.plist
-          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSContactsUsageDescription string LostCall lit tes contacts uniquement pour les imprimer hors-ligne. Aucune donnee envoyee. / LostCall reads your contacts strictly on-device to generate your printable PDF. Nothing is ever uploaded." ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" ios/App/App/Info.plist || /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" ios/App/App/Info.plist
           /usr/libexec/PlistBuddy -c "Print :NSContactsUsageDescription" ios/App/App/Info.plist
           cp $GITHUB_WORKSPACE/PrivacyInfo.xcprivacy ios/App/App/PrivacyInfo.xcprivacy
           npx cap sync ios
